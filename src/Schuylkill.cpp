@@ -62,13 +62,13 @@ struct SchuylkillWidget : ModuleWidget {
         using M = SchuylkillModule;
         setModule(module);
         setPanel(createPanel(asset::plugin(pluginInstance, "res/Schuylkill.svg")));
-        addChild(createWidget<ScrewBlack>(Vec(RACK_GRID_WIDTH, 0)));
-        addChild(createWidget<ScrewBlack>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
-        addChild(createWidget<ScrewBlack>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
-        addChild(createWidget<ScrewBlack>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
+        addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, 0)));
+        addChild(createWidget<ScrewSilver>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
+        addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
+        addChild(createWidget<ScrewSilver>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
 
         addParam(createParamCentered<RockerSwitch>(mm2px(Vec(L::MODE_X, L::MODE_Y)), module, M::MODE));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::FIXED_CV_X, L::FIXED_CV_Y)), module, M::FIXED_CV));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::FIXED_CV_X, L::FIXED_CV_Y)), module, M::FIXED_CV));
 
         addInput(createInputCentered<PJ301MPort>(mm2px(Vec(L::IN_X, L::IN_Y)), module, M::IN));
         addInput(createInputCentered<PJ301MPort>(mm2px(Vec(L::IN2_X, L::IN2_Y)), module, M::IN2));

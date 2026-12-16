@@ -76,13 +76,13 @@ struct LackawannaWidget : ModuleWidget {
         using M = LackawannaModule;
         setModule(module);
         setPanel(createPanel(asset::plugin(pluginInstance, "res/Lackawanna.svg")));
-        addChild(createWidget<ScrewBlack>(Vec(RACK_GRID_WIDTH, 0)));
-        addChild(createWidget<ScrewBlack>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
-        addChild(createWidget<ScrewBlack>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
-        addChild(createWidget<ScrewBlack>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
+        addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, 0)));
+        addChild(createWidget<ScrewSilver>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
+        addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
+        addChild(createWidget<ScrewSilver>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
 
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::LP_X, L::LP_Y)), module, M::LP));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::HP_X, L::HP_Y)), module, M::HP));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::LP_X, L::LP_Y)), module, M::LP));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::HP_X, L::HP_Y)), module, M::HP));
 
         addInput(createInputCentered<PJ301MPort>(mm2px(Vec(L::LP_IN_X, L::LP_IN_Y)), module, M::LP_IN));
         addInput(createInputCentered<PJ301MPort>(mm2px(Vec(L::HP_IN_X, L::HP_IN_Y)), module, M::HP_IN));

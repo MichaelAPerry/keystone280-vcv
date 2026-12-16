@@ -65,15 +65,15 @@ struct AlleghenyWidget : ModuleWidget {
         using M = AlleghenyModule;
         setModule(module);
         setPanel(createPanel(asset::plugin(pluginInstance, "res/Allegheny.svg")));
-        addChild(createWidget<ScrewBlack>(Vec(RACK_GRID_WIDTH, 0)));
-        addChild(createWidget<ScrewBlack>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
-        addChild(createWidget<ScrewBlack>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
-        addChild(createWidget<ScrewBlack>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
+        addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, 0)));
+        addChild(createWidget<ScrewSilver>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
+        addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
+        addChild(createWidget<ScrewSilver>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
 
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::FIXED_CV_X, L::FIXED_CV_Y)), module, M::FIXED_CV));
-        addParam(k280vcv::createSnapKnob<Davies1900hBlackKnob>(mm2px(Vec(L::RANGE_X, L::RANGE_Y)), module, M::RANGE,
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::FIXED_CV_X, L::FIXED_CV_Y)), module, M::FIXED_CV));
+        addParam(k280vcv::createSnapKnob<k280vcv::KsKnob>(mm2px(Vec(L::RANGE_X, L::RANGE_Y)), module, M::RANGE,
                                                                L::RANGE_MIN_DEG, L::RANGE_MAX_DEG));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::REGEN_X, L::REGEN_Y)), module, M::REGEN));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::REGEN_X, L::REGEN_Y)), module, M::REGEN));
 
         addInput(createInputCentered<PJ301MPort>(mm2px(Vec(L::IN_X, L::IN_Y)), module, M::IN));
         addInput(createInputCentered<PJ301MPort>(mm2px(Vec(L::CV1_X, L::CV1_Y)), module, M::CV1));

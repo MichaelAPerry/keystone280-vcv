@@ -115,16 +115,16 @@ struct ClarionWidget : ModuleWidget {
         using M = ClarionModule;
         setModule(module);
         setPanel(createPanel(asset::plugin(pluginInstance, "res/Clarion.svg")));
-        addChild(createWidget<ScrewBlack>(Vec(RACK_GRID_WIDTH, 0)));
-        addChild(createWidget<ScrewBlack>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
-        addChild(createWidget<ScrewBlack>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
-        addChild(createWidget<ScrewBlack>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
+        addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, 0)));
+        addChild(createWidget<ScrewSilver>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
+        addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
+        addChild(createWidget<ScrewSilver>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
 
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::GAIN1_X, L::GAIN1_Y)), module, M::GAIN1));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::GAIN2_X, L::GAIN2_Y)), module, M::GAIN2));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::GAIN3_X, L::GAIN3_Y)), module, M::GAIN3));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::GAIN4_X, L::GAIN4_Y)), module, M::GAIN4));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::MASTER_X, L::MASTER_Y)), module, M::MASTER));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::GAIN1_X, L::GAIN1_Y)), module, M::GAIN1));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::GAIN2_X, L::GAIN2_Y)), module, M::GAIN2));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::GAIN3_X, L::GAIN3_Y)), module, M::GAIN3));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::GAIN4_X, L::GAIN4_Y)), module, M::GAIN4));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::MASTER_X, L::MASTER_Y)), module, M::MASTER));
 
         addInput(createInputCentered<PJ301MPort>(mm2px(Vec(L::IN1_X, L::IN1_Y)), module, M::IN1));
         addInput(createInputCentered<PJ301MPort>(mm2px(Vec(L::IN2_X, L::IN2_Y)), module, M::IN2));

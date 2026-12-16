@@ -94,15 +94,15 @@ struct KiskiWidget : ModuleWidget {
         using M = KiskiModule;
         setModule(module);
         setPanel(createPanel(asset::plugin(pluginInstance, "res/Kiski.svg")));
-        addChild(createWidget<ScrewBlack>(Vec(RACK_GRID_WIDTH, 0)));
-        addChild(createWidget<ScrewBlack>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
-        addChild(createWidget<ScrewBlack>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
-        addChild(createWidget<ScrewBlack>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
+        addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, 0)));
+        addChild(createWidget<ScrewSilver>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
+        addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
+        addChild(createWidget<ScrewSilver>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
 
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::ATT1_X, L::ATT1_Y)), module, M::ATT1));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::ATT2_X, L::ATT2_Y)), module, M::ATT2));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::ATT3_X, L::ATT3_Y)), module, M::ATT3));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::ATT4_X, L::ATT4_Y)), module, M::ATT4));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::ATT1_X, L::ATT1_Y)), module, M::ATT1));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::ATT2_X, L::ATT2_Y)), module, M::ATT2));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::ATT3_X, L::ATT3_Y)), module, M::ATT3));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::ATT4_X, L::ATT4_Y)), module, M::ATT4));
 
         addInput(createInputCentered<PJ301MPort>(mm2px(Vec(L::AIN1_X, L::AIN1_Y)), module, M::AIN1));
         addInput(createInputCentered<PJ301MPort>(mm2px(Vec(L::AIN2_X, L::AIN2_Y)), module, M::AIN2));

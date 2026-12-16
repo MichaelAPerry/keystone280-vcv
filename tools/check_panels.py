@@ -13,8 +13,7 @@ from panel import HP_MM, PANEL_H, ROOT
 
 # Bounding rectangles in mm, rounded up from the stock Rack widget SVGs.
 FOOTPRINTS = {
-    "Davies1900hBlackKnob": (12.4, 12.4),
-    "Davies1900hWhiteKnob": (12.4, 12.4),
+    "k280vcv::KsKnob": (12.4, 12.4),
     "CKSS": (5.6, 8.2),
     "RockerSwitch": (12, 6.4),
     "TimingSwitch": (12, 6.4),

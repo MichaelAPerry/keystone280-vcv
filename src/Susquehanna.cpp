@@ -108,21 +108,21 @@ struct SusquehannaWidget : ModuleWidget {
         using M = SusquehannaModule;
         setModule(module);
         setPanel(createPanel(asset::plugin(pluginInstance, "res/Susquehanna.svg")));
-        addChild(createWidget<ScrewBlack>(Vec(RACK_GRID_WIDTH, 0)));
-        addChild(createWidget<ScrewBlack>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
-        addChild(createWidget<ScrewBlack>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
-        addChild(createWidget<ScrewBlack>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
+        addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, 0)));
+        addChild(createWidget<ScrewSilver>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
+        addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
+        addChild(createWidget<ScrewSilver>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
 
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::FREQUENCY_X, L::FREQUENCY_Y)), module, M::FREQUENCY));
-        addParam(k280vcv::createSnapKnob<Davies1900hBlackKnob>(mm2px(Vec(L::RANGE_X, L::RANGE_Y)), module, M::RANGE,
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::FREQUENCY_X, L::FREQUENCY_Y)), module, M::FREQUENCY));
+        addParam(k280vcv::createSnapKnob<k280vcv::KsKnob>(mm2px(Vec(L::RANGE_X, L::RANGE_Y)), module, M::RANGE,
                                                                L::RANGE_MIN_DEG, L::RANGE_MAX_DEG));
         addParam(createParamCentered<CKSS>(mm2px(Vec(L::SCALE_X, L::SCALE_Y)), module, M::SCALE));
         addParam(createParamCentered<CKSS>(mm2px(Vec(L::COARSE_X, L::COARSE_Y)), module, M::COARSE));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::WIDTH_X, L::WIDTH_Y)), module, M::WIDTH));
-        addParam(k280vcv::createSnapKnob<Davies1900hBlackKnob>(mm2px(Vec(L::AUX_WAVE_X, L::AUX_WAVE_Y)), module,
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::WIDTH_X, L::WIDTH_Y)), module, M::WIDTH));
+        addParam(k280vcv::createSnapKnob<k280vcv::KsKnob>(mm2px(Vec(L::AUX_WAVE_X, L::AUX_WAVE_Y)), module,
                                                                M::AUX_WAVE, L::AUX_WAVE_MIN_DEG, L::AUX_WAVE_MAX_DEG));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::CLAMP_X, L::CLAMP_Y)), module, M::CLAMP));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::AUX_LEVEL_X, L::AUX_LEVEL_Y)), module, M::AUX_LEVEL));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::CLAMP_X, L::CLAMP_Y)), module, M::CLAMP));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::AUX_LEVEL_X, L::AUX_LEVEL_Y)), module, M::AUX_LEVEL));
 
         addInput(createInputCentered<PJ301MPort>(mm2px(Vec(L::PW1_X, L::PW1_Y)), module, M::PW1));
         addInput(createInputCentered<PJ301MPort>(mm2px(Vec(L::PW2_X, L::PW2_Y)), module, M::PW2));

@@ -122,15 +122,15 @@ struct SwataraWidget : ModuleWidget {
         using M = SwataraModule;
         setModule(module);
         setPanel(createPanel(asset::plugin(pluginInstance, "res/Swatara.svg")));
-        addChild(createWidget<ScrewBlack>(Vec(RACK_GRID_WIDTH, 0)));
-        addChild(createWidget<ScrewBlack>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
-        addChild(createWidget<ScrewBlack>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
-        addChild(createWidget<ScrewBlack>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
+        addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, 0)));
+        addChild(createWidget<ScrewSilver>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
+        addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
+        addChild(createWidget<ScrewSilver>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
 
         addParam(createParamCentered<CKSS>(mm2px(Vec(L::MODE_X, L::MODE_Y)), module, M::MODE));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::TRANSPOSE_X, L::TRANSPOSE_Y)), module, M::TRANSPOSE));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::CHORD_SCALE_X, L::CHORD_SCALE_Y)), module, M::CHORD_SCALE));
-        auto* att = createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::CS_ATT_X, L::CS_ATT_Y)), module, M::CS_ATT);
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::TRANSPOSE_X, L::TRANSPOSE_Y)), module, M::TRANSPOSE));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::CHORD_SCALE_X, L::CHORD_SCALE_Y)), module, M::CHORD_SCALE));
+        auto* att = createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::CS_ATT_X, L::CS_ATT_Y)), module, M::CS_ATT);
         constexpr float radiansPerDegree = 0.01745329252f;
         att->minAngle = L::CS_ATT_MIN_DEG * radiansPerDegree;
         att->maxAngle = L::CS_ATT_MAX_DEG * radiansPerDegree;

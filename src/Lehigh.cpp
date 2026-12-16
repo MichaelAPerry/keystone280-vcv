@@ -74,15 +74,15 @@ struct LehighWidget : ModuleWidget {
         using M = LehighModule;
         setModule(module);
         setPanel(createPanel(asset::plugin(pluginInstance, "res/Lehigh.svg")));
-        addChild(createWidget<ScrewBlack>(Vec(RACK_GRID_WIDTH, 0)));
-        addChild(createWidget<ScrewBlack>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
-        addChild(createWidget<ScrewBlack>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
-        addChild(createWidget<ScrewBlack>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
+        addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, 0)));
+        addChild(createWidget<ScrewSilver>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
+        addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
+        addChild(createWidget<ScrewSilver>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
 
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::T1_X, L::T1_Y)), module, M::T1));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::T2_X, L::T2_Y)), module, M::T2));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::T3_X, L::T3_Y)), module, M::T3));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::ESUS_X, L::ESUS_Y)), module, M::ESUS));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::T1_X, L::T1_Y)), module, M::T1));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::T2_X, L::T2_Y)), module, M::T2));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::T3_X, L::T3_Y)), module, M::T3));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::ESUS_X, L::ESUS_Y)), module, M::ESUS));
 
         addInput(createInputCentered<PJ301MPort>(mm2px(Vec(L::STRIG_X, L::STRIG_Y)), module, M::STRIG));
         addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(L::OUT_X, L::OUT_Y)), module, M::OUT));

@@ -179,23 +179,23 @@ struct LoyalsockWidget : ModuleWidget {
         using M = LoyalsockModule;
         setModule(module);
         setPanel(createPanel(asset::plugin(pluginInstance, "res/Loyalsock.svg")));
-        addChild(createWidget<ScrewBlack>(Vec(RACK_GRID_WIDTH, 0)));
-        addChild(createWidget<ScrewBlack>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
-        addChild(createWidget<ScrewBlack>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
-        addChild(createWidget<ScrewBlack>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
+        addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, 0)));
+        addChild(createWidget<ScrewSilver>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
+        addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
+        addChild(createWidget<ScrewSilver>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
 
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::RISE1_KNOB_X, L::RISE1_KNOB_Y)), module, M::RISE1_KNOB));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::FALL1_KNOB_X, L::FALL1_KNOB_Y)), module, M::FALL1_KNOB));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::RESPONSE1_X, L::RESPONSE1_Y)), module, M::RESPONSE1));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::RISE1_KNOB_X, L::RISE1_KNOB_Y)), module, M::RISE1_KNOB));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::FALL1_KNOB_X, L::FALL1_KNOB_Y)), module, M::FALL1_KNOB));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::RESPONSE1_X, L::RESPONSE1_Y)), module, M::RESPONSE1));
         addParam(createParamCentered<VCVButton>(mm2px(Vec(L::CYCLE_BTN1_X, L::CYCLE_BTN1_Y)), module, M::CYCLE_BTN1));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::RISE4_KNOB_X, L::RISE4_KNOB_Y)), module, M::RISE4_KNOB));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::FALL4_KNOB_X, L::FALL4_KNOB_Y)), module, M::FALL4_KNOB));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::RESPONSE4_X, L::RESPONSE4_Y)), module, M::RESPONSE4));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::RISE4_KNOB_X, L::RISE4_KNOB_Y)), module, M::RISE4_KNOB));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::FALL4_KNOB_X, L::FALL4_KNOB_Y)), module, M::FALL4_KNOB));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::RESPONSE4_X, L::RESPONSE4_Y)), module, M::RESPONSE4));
         addParam(createParamCentered<VCVButton>(mm2px(Vec(L::CYCLE_BTN4_X, L::CYCLE_BTN4_Y)), module, M::CYCLE_BTN4));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::ATT1_X, L::ATT1_Y)), module, M::ATT1));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::ATT4_X, L::ATT4_Y)), module, M::ATT4));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::ATT2_X, L::ATT2_Y)), module, M::ATT2));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::ATT3_X, L::ATT3_Y)), module, M::ATT3));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::ATT1_X, L::ATT1_Y)), module, M::ATT1));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::ATT4_X, L::ATT4_Y)), module, M::ATT4));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::ATT2_X, L::ATT2_Y)), module, M::ATT2));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::ATT3_X, L::ATT3_Y)), module, M::ATT3));
 
         addChild(createLightCentered<MediumLight<GreenLight>>(mm2px(Vec(L::CYCLE1_LIGHT_X, L::CYCLE1_LIGHT_Y)), module, M::CYCLE1_LIGHT));
         addChild(createLightCentered<MediumLight<GreenLight>>(mm2px(Vec(L::CYCLE4_LIGHT_X, L::CYCLE4_LIGHT_Y)), module, M::CYCLE4_LIGHT));

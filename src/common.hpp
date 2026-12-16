@@ -10,6 +10,13 @@
 
 namespace k280vcv {
 
+struct KsKnob : Davies1900hKnob {
+    KsKnob() {
+        setSvg(Svg::load(asset::plugin(pluginInstance, "res/components/KsCap.svg")));
+        bg->setSvg(Svg::load(asset::plugin(pluginInstance, "res/components/KsSkirt.svg")));
+    }
+};
+
 // "2 o'clock", "10:30" ... nearest half hour on the book's clock-face scale.
 inline std::string clockString(float knob) {
     float h = std::round(k280::clockFromKnob(knob) * 2.f) / 2.f;

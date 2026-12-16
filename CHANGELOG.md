@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0
+
+- New panels for all 14 modules: ivory panel, keystone title badge, larger labels, tinted input fields and black output fields, silver screws.
+- New black knob with a white pointer, same size and positions as before. Patches load unchanged.
+- Panel text is converted with overlapping glyph outlines merged, so every character renders cleanly in Rack.
+
 ## 2.0.0
 
 - First public source release, with 14 modules under the `MichaelPerry-Keystone280` plugin slug.

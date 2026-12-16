@@ -123,14 +123,14 @@ struct ConestogaWidget : ModuleWidget {
         using M = ConestogaModule;
         setModule(module);
         setPanel(createPanel(asset::plugin(pluginInstance, "res/Conestoga.svg")));
-        addChild(createWidget<ScrewBlack>(Vec(RACK_GRID_WIDTH, 0)));
-        addChild(createWidget<ScrewBlack>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
-        addChild(createWidget<ScrewBlack>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
-        addChild(createWidget<ScrewBlack>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
+        addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, 0)));
+        addChild(createWidget<ScrewSilver>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
+        addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
+        addChild(createWidget<ScrewSilver>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
 
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::SENS_X, L::SENS_Y)), module, M::SENS));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::TIME1_X, L::TIME1_Y)), module, M::TIME1));
-        addParam(createParamCentered<Davies1900hWhiteKnob>(mm2px(Vec(L::TIME2_X, L::TIME2_Y)), module, M::TIME2));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::SENS_X, L::SENS_Y)), module, M::SENS));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::TIME1_X, L::TIME1_Y)), module, M::TIME1));
+        addParam(createParamCentered<k280vcv::KsKnob>(mm2px(Vec(L::TIME2_X, L::TIME2_Y)), module, M::TIME2));
 
         addInput(createInputCentered<PJ301MPort>(mm2px(Vec(L::AUD_IN_X, L::AUD_IN_Y)), module, M::AUD_IN));
         addInput(createInputCentered<PJ301MPort>(mm2px(Vec(L::S_IN1_X, L::S_IN1_Y)), module, M::S_IN1));
